@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Livros</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #B14843; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        h1 { color: #B14843; }
+        .btn { padding: 5px 10px; margin: 2px; text-decoration: none; color: white; border-radius: 3px; }
+        .btn-edit { background-color: #4CAF50; }
+        .btn-delete { background-color: #f44336; }
+        .btn-add { background-color: #B14843; margin-bottom: 10px; display: inline-block; }
+    </style>
+</head>
+<body>
+    <h1>Lista de Livros</h1>
+    <a href="{% url 'livro_criar' %}" class="btn btn-add">+ Novo Livro</a>
+    
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Ano</th>
+                <th>Versão</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for livro in livros %}
+            <tr>
+                <td>{{ livro.id }}</td>
+                <td>{{ livro.titulo }}</td>
+                <td>{{ livro.autor.nome }}</td>
+                <td>{{ livro.ano_publicacao }}</td>
+                <td>{{ livro.versao }}</td>
+                <td>
+                    <a href="{% url 'livro_editar' livro.id %}" class="btn btn-edit">Editar</a>
+                    <a href="{% url 'livro_excluir' livro.id %}" class="btn btn-delete">Excluir</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">Nenhum livro cadastrado.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>
